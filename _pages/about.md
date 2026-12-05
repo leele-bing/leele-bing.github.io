@@ -38,7 +38,7 @@ latest_posts:
   <h1>News</h1>
   {% assign home_news = site.news | sort: "date" | reverse %}
   <ul class="news-list">
-    {% for item in home_news limit: 3 %}
+    {% for item in home_news limit: page.announcements.limit %}
       <li>
         <span class="news-date">{{ item.date | date: "%Y/%m" }}</span>
         <span class="news-text">{{ item.content | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>
@@ -157,7 +157,7 @@ latest_posts:
         <h3>Robot Cart-Pushing</h3>
         <p>This work combines maneuverable push-pose planning with disturbance-rejection control, allowing mobile robots to push carts flexibly and robustly despite payload variation, redundancy, and external disturbances.</p>
         <div class="project-links">
-          <a href="{{ '/publications/#zhang2026integrating' | relative_url }}">T-MECH (Accepted)</a>
+          <a href="{{ '/publications/#zhang2026integrating' | relative_url }}">T-MECH 2026</a>
         </div>
       </div>
     </div>
